@@ -45,12 +45,12 @@
 <header class="top"><div class="topin"><button class="btn" onclick="back()">‹</button><button class="btn" onclick="forward()">›</button><button class="btn home" onclick="go('home')">⌂</button><div class="brand"><b>FAMILY GROWTH SYSTEM — STABLE BASE</b><small id="head">Tuấn Anh & Minh Trường • 2026–2027</small></div><button class="btn" onclick="go('tasks')">✅ Nhiệm vụ</button><button class="btn" onclick="go('schedule')">🏫 TKB</button><button class="btn" onclick="go('curriculum')">📚 Curriculum</button><button class="btn" onclick="go('reward')">🏆 Reward</button><button class="btn" onclick="go('parent')">👨‍👩‍👦 Phụ huynh</button></div></header>
 <main class="wrap">
 <section id="home" class="page on"><div class="hero"><div class="mut">FAMILY GROWTH • DAILY DASHBOARD</div><h1 id="name"></h1><div class="mut" id="info"></div><div class="switch" style="margin-top:10px"><button id="ta" class="btn" onclick="setChild('ta')">👦 Tuấn Anh • 7A5</button><button id="mt" class="btn" onclick="setChild('mt')">👦 Minh Trường • 1D4</button></div><div class="actions" style="margin-top:10px"><label class="btn">📅 <input id="date" type="date" style="border:0"></label><span class="btn" id="dailyStatus">📌 Tiến độ hôm nay</span></div></div>
-<div class="nav"><button class="btn" onclick="go('home')">🏠 Tổng quan</button><button class="btn" onclick="go('tasks')">✅ Nhiệm vụ</button><button class="btn" onclick="go('progress')">📈 Tiến bộ</button><button class="btn" onclick="go('reward')">🏆 Thưởng</button><button class="btn" onclick="go('parent')">👨‍👩‍👦 Phụ huynh</button><button class="btn" onclick="go('schedule')">🏫 TKB</button></div><div class="card" style="margin-top:10px;padding:12px 16px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>📚 SGK của con</b><div class="mut">Mở nhanh thư viện sách giáo khoa trên Google Drive.</div></div><a class="btn primary" href="https://drive.google.com/drive/mobile/folders/1yhSjb4sMRjAx14GLspPT1jRUZLDokXSM" target="_blank" rel="noopener noreferrer">📖 Mở SGK</a></div></div>
+<div class="nav"><button class="btn" onclick="go('home')">🏠 Tổng quan</button><button class="btn" onclick="go('tasks')">✅ Nhiệm vụ</button><button class="btn" onclick="go('progress')">📈 Tiến bộ</button><button class="btn" onclick="go('reward')">🏆 Thưởng</button><button class="btn" onclick="go('parent')">👨‍👩‍👦 Phụ huynh</button><button class="btn" onclick="go('schedule')">🏫 TKB</button></div><div class="card" style="margin-top:10px;padding:12px 16px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>📚 SGK của con</b><div class="mut">Truy cập hai cổng học liệu và học tập trực tuyến.</div></div><div class="actions" style="gap:8px;flex-wrap:wrap"><a class="btn primary" href="https://binhdanhocvuso.ai.vn/" target="_blank" rel="noopener noreferrer">Bình dân học vụ số ↗</a><a class="btn" href="https://taphuan.nxbgd.vn/" target="_blank" rel="noopener noreferrer">Tập huấn NXBGD ↗</a></div></div></div>
 <div class="card" id="homeDiaryCard"><div class="actions" style="justify-content:space-between"><h2>📔 Nhật ký & Sổ liên lạc</h2><button class="btn" onclick="go('parent')">＋ Thêm / quản lý</button></div><div class="mut">Ghi chép gần đây của <span id="homeDiaryChild">con</span>.</div><div id="homeDiaryList"></div></div><div class="grid"><div class="card"><h2 id="dayTitle">Hôm nay</h2><div class="mut" id="dateText"></div><div class="stats" style="margin-top:10px"><div><b id="score">0</b><span class="mut">⭐ Điểm hôm nay</span></div><div><b id="done">0/0</b><span class="mut">✅ Hoàn thành</span></div><div><b id="streak">0</b><span class="mut">🔥 Streak</span></div><div><b id="week">0</b><span class="mut">📈 Điểm tuần</span></div></div><div class="mut" style="margin-top:10px">Tiến độ</div><div style="height:9px;background:#eee;border-radius:99px;overflow:hidden"><i id="prog" style="display:block;height:100%;background:var(--a);width:0"></i></div></div><div class="card"><h2>🎯 Ưu tiên</h2><div id="goals"></div></div></div><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">⏱️ <span id="timelineTitle">Timeline hôm nay</span></h2><div class="actions"><button class="btn" onclick="shiftDate(-1)">← Hôm qua</button><button class="btn" onclick="todayDate()">Hôm nay</button><button class="btn" onclick="shiftDate(1)">Ngày mai →</button></div></div><div id="timeline" class="timeline"></div></div>
 <div class="card" style="margin-top:10px">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-    <div><h2 style="margin:0">📚 Thư viện SGK</h2><div class="mut">Truy cập nhanh kho sách giáo khoa của <span id="sgkChildName">con</span>.</div></div>
-    <a class="btn primary" href="https://drive.google.com/drive/mobile/folders/1yhSjb4sMRjAx14GLspPT1jRUZLDokXSM" target="_blank" rel="noopener noreferrer">📖 Mở SGK →</a>
+    <div><h2 style="margin:0">📚 Thư viện SGK</h2><div class="mut">Mở cổng học liệu và học tập trực tuyến cho <span id="sgkChildName">con</span>.</div></div>
+    <div class="actions" style="gap:8px;flex-wrap:wrap"><a class="btn primary" href="https://binhdanhocvuso.ai.vn/" target="_blank" rel="noopener noreferrer">Bình dân học vụ số ↗</a><a class="btn" href="https://taphuan.nxbgd.vn/" target="_blank" rel="noopener noreferrer">Tập huấn NXBGD ↗</a></div>
   </div>
 </div></section>
 
@@ -172,8 +172,8 @@ else if(w===6)a.push(['Chiều','Tiết 1–2','📚 Ngữ văn • Phụ đạo
 if(w===5)a.push(['19:30','21:30','📐 Toán • Gia sư • Cô Mai Anh']);
 if(w===0)a.push(['16:30','18:30','📐 Toán • Gia sư • Cô Mai Anh']);
 return a}
-function mtExtraStudy(w){return w===2?[['19:30','21:00','📚 Học thêm']]:w===0?[['17:00','19:00','📚 Học thêm']]:[]}
-function timeline(){let d=new Date(de.value+'T12:00:00'),w=d.getDay(),a=[];if(w===0)return S.child==='ta'?taAfternoon(w):mtExtraStudy(w);if(w===6&&S.child==='mt')return a;let ar=(S.child==='ta'?TA[w]:MT[w])||[];
+function mtExtraStudy(w){const times={2:['19:40','20:40'],4:['18:30','19:30'],6:['16:15','17:15'],0:['17:30','18:30']};return times[w]?[[...times[w],'📚 Học thêm']]:[]}
+function timeline(){let d=new Date(de.value+'T12:00:00'),w=d.getDay(),a=[];if(w===0)return S.child==='ta'?taAfternoon(w):mtExtraStudy(w);if(w===6&&S.child==='mt')return mtExtraStudy(w);let ar=(S.child==='ta'?TA[w]:MT[w])||[];
 if(S.child==='ta'){
 a=[['05:30','06:00','🏃 Thể chất 05:30 • <a href="https://meet.google.com/zzs-bxwi-hmp" target="_blank" rel="noopener" class="timelineLink">Vào lớp →</a>'],['06:00','06:30','🏃 Thể chất 06:00 • <a href="https://meet.google.com/ixr-rsxe-hsx" target="_blank" rel="noopener" class="timelineLink">Vào lớp →</a>'],['07:00','07:15','🌞 Đến trường'],['07:15','07:30','📖 Truy bài']];
 const taTimes=[['07:30','08:15'],['08:15','09:05'],['09:20','10:05'],['10:10','10:55'],['11:00','11:45']];
@@ -242,21 +242,17 @@ function renderTaSchedule(cfg){
   const today=tkbToday();
   if(!tkbMode)tkbMode='week';
   const controls=document.getElementById('tkbControls');
-  controls.innerHTML='<div class="tkb-tools"><button class="btn" aria-pressed="'+(tkbMode==='week')+'" onclick="tkbSetMode(\'week\')">Bảng ma trận cả tuần</button><button class="btn" aria-pressed="'+(tkbMode==='day')+'" onclick="tkbSetMode(\'day\')">Xem từng ngày</button></div><div class="tkb-legend">'+Object.keys(TKB_LABELS).map(k=>'<span class="tkb-tag tkb-'+k+'">'+TKB_LABELS[k]+'</span>').join('')+'</div><p class="tkb-notes">Ôn Văn: thứ 3, 5, 6 tại 80 Kẻ Vẽ đến khi thi xong HKI. Không thay thế phụ đạo. Ca 1 thứ 3 tạm tính 13:30. Trên điện thoại, vuốt ngang bảng để xem các ngày còn lại.</p>';
+  controls.innerHTML='<div class="tkb-tools"><button class="btn" aria-pressed="'+(tkbMode==='week')+'" onclick="tkbSetMode(\'week\')">Bảng ma trận cả tuần</button><button class="btn" aria-pressed="'+(tkbMode==='day')+'" onclick="tkbSetMode(\'day\')">Xem từng ngày</button></div><div class="tkb-legend">'+['school','center','review','mandatory','sport','tutor'].map(k=>'<span class="tkb-tag tkb-'+k+'">'+TKB_LABELS[k]+'</span>').join('')+'</div><p class="tkb-notes"><b>Chú thích:</b> Xanh dương: học trung tâm mất phí (Ca 1 từ 13:30; Ca 2 15:15–16:46). Hồng: ôn Văn HKI tại 80 Kẻ Vẽ, thứ 3, 5, 6 đến khi thi xong; ca 1 thứ 3 tạm tính 13:30. Vàng: phụ đạo bắt buộc tại trường (thứ 4 tiết 3–4 Anh; thứ 7 tiết 1–2 Văn, tiết 3–4 Toán). Giờ phụ đạo theo tiết của trường, không mặc định trùng giờ trung tâm. Xanh lá: võ thuật. Tím: gia sư Toán cô Mai Anh. Trên điện thoại, vuốt ngang bảng để xem đủ tuần.</p>';
   let html='';
   if(tkbMode==='week'){
     html='<table class="tkb-week"><thead><tr><th scope="col">Giờ / tiết</th>';
     for(const d of TKB_DAYS)html+='<th scope="col" class="'+(d===today?'tkb-today':'')+'">'+tkbDayName(d)+(d===today?'<br><small>Hôm nay</small>':'')+'</th>';
     html+='</tr></thead><tbody><tr class="tkb-band"><th colspan="8">BUỔI SÁNG · CHÍNH KHÓA</th></tr>';
     for(let p=0;p<5;p++){html+='<tr><th scope="row" class="tkb-period">Tiết '+(p+1)+'<small>'+TKB_TIMES[p]+'</small></th>';for(const d of TKB_DAYS)html+='<td class="tkb-school">'+esc(cfg.data[d]?.[p]||'—')+'</td>';html+='</tr>'}
-    html+='<tr class="tkb-band tkb-afternoon"><th colspan="8">BUỔI CHIỀU</th></tr>';
+    html+='<tr class="tkb-band tkb-afternoon"><th colspan="8">BUỔI CHIỀU · HỌC TRUNG TÂM / ÔN VĂN HKI / PHỤ ĐẠO BẮT BUỘC</th></tr>';
     const matrixRows=[
-      {group:'HỌC TRUNG TÂM (MẤT PHÍ) / ÔN VĂN HKI',cls:'center'},
-      {label:'Ca 1',sub:'Từ 13:30',match:x=>x[1]==='Ca 1'},
-      {label:'Ca 2',sub:'15:15–16:46',match:x=>x[0]==='15:15'&&x[1]==='16:46'},
-      {group:'HỌC PHỤ ĐẠO BẮT BUỘC',cls:'mandatory'},
-      {label:'Tiết 1–2',sub:'Buổi chiều',match:x=>x[0]==='Chiều'&&x[1]==='Tiết 1–2'},
-      {label:'Tiết 3–4',sub:'Buổi chiều',match:x=>x[0]==='Chiều'&&x[1]==='Tiết 3–4'},
+      {label:'Ca 1 / Tiết 1–2',sub:'Xem giờ trong từng ô',match:x=>x[1]==='Ca 1'||(x[0]==='Chiều'&&x[1]==='Tiết 1–2')},
+      {label:'Ca 2 / Tiết 3–4',sub:'Xem giờ trong từng ô',match:x=>(x[0]==='15:15'&&x[1]==='16:46')||(x[0]==='Chiều'&&x[1]==='Tiết 3–4')},
       {group:'CUỐI CHIỀU · CLB VÕ THUẬT',cls:'sport'},
       {label:'17:40–19:00',sub:'CLB',match:x=>x[2].includes('CLB Võ thuật')},
       {group:'GIA SƯ TOÁN – CÔ MAI ANH',cls:'tutor'},
@@ -274,7 +270,7 @@ function renderTaSchedule(cfg){
     html+='</tbody></table>';
   }else{
     html='<div class="tkb-jump"><button class="btn" aria-pressed="'+(tkbDay===-1)+'" onclick="tkbSetDay(-1)">Cả tuần</button>';
-    for(const d of TKB_DAYS)html+='<button class="btn" aria-pressed="'+(tkbDay===d)+'" onclick="tkbSetDay('+d+')">T'+(d+1)+(d===today?' •':'')+'</button>';
+    for(const d of TKB_DAYS)html+='<button class="btn" aria-pressed="'+(tkbDay===d)+'" onclick="tkbSetDay('+d+')">'+(d===0?'CN':'T'+(d+1))+(d===today?' •':'')+'</button>';
     html+='</div><div class="tkb-days">';
     for(const d of TKB_DAYS){
       if(tkbDay!==-1&&tkbDay!==d)continue;
@@ -301,7 +297,7 @@ function renderSchedule(){
   if(center)center.style.display='none';
   if(child==='ta'){controls.style.display='block';if(extra)extra.style.display='none';renderTaSchedule(cfg);return}
   controls.style.display='block';
-  controls.innerHTML='<p class="tkb-notes">Học thêm tối thứ 3 và chiều Chủ nhật. Môn học, giáo viên và địa điểm chưa được cung cấp. Trên điện thoại, vuốt ngang bảng để xem đủ tuần.</p>';
+  controls.innerHTML='<p class="tkb-notes">Học thêm thứ 3, thứ 5, thứ 7 và Chủ nhật (60 phút/buổi). Môn học, giáo viên và địa điểm chưa được cung cấp. Trên điện thoại, vuốt ngang bảng để xem đủ tuần.</p>';
   const times=['07:40–08:25','08:25–09:10','09:10–09:55','09:55–10:40','10:40–11:00','13:45–14:30','14:30–15:30'];
   let html='<table class="tkb-week"><thead><tr><th>Giờ / tiết</th>';
   for(const d of TKB_DAYS)html+='<th class="'+(d===tkbToday()?'tkb-today':'')+'">'+tkbDayName(d)+'</th>';
