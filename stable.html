@@ -14,7 +14,7 @@
 #schedule .tkb-review{background:#fce7eb;color:#9b2440}
 #schedule .tkb-center{background:#e6f0ff;color:#194e96}
 #schedule .tkb-sport{background:#e1f3e8;color:#17613d}
-#schedule .tkb-week{min-width:760px;table-layout:fixed;font-size:13px}
+#schedule .tkb-week{min-width:880px;table-layout:fixed;font-size:13px;border:2px solid #bdccdc}#schedule .tkb-week .tkb-group th{text-align:left;padding:8px 10px;font-size:12px;border-top:2px solid #bdccdc}#schedule .tkb-week .tkb-group .tkb-center{background:#dceaff;color:#194e96}#schedule .tkb-week .tkb-group .tkb-mandatory{background:#ffedb6;color:#714700}#schedule .tkb-week .tkb-group .tkb-sport{background:#d5eee0;color:#17613d}#schedule .tkb-week .tkb-afternoon th{background:#214c7b;color:#fff}#schedule .tkb-week .tkb-empty{color:#a4afbc;background:#fafbfd;vertical-align:middle}#schedule .tkb-week .tkb-filled{padding:4px}#schedule .tkb-week .tkb-event{padding:7px;margin:0}#schedule .tkb-week .tkb-school{vertical-align:middle;font-weight:650}#schedule .tkb-week .tkb-period{vertical-align:middle}#schedule .tkb-week .tkb-event small{font-size:11px}
 #schedule .tkb-week th,#schedule .tkb-week td{white-space:normal;vertical-align:top;padding:8px 5px;overflow-wrap:anywhere}
 #schedule .tkb-week th:first-child{width:106px}
 #schedule .tkb-week th{background:#eaf0f7;color:#254263}
@@ -221,34 +221,50 @@ function redeemCash(cost,kind){const c=S.child,rs=rewardStats(c);if(rs.balance<c
 function adjustStars(){const c=S.child,type=document.getElementById('adjustType').value,amount=Math.floor(+document.getElementById('adjustAmount').value||0),reason=document.getElementById('adjustReason').value.trim();if(!amount||amount<1){alert('Nhập số ⭐ hợp lệ.');return}if(!reason){alert('Hãy nhập lý do.');return}const rs=rewardStats(c);let signed=type==='minus'?-amount:amount;if(signed>0&&rs.earned+rs.adjust+signed>1000)signed=1000-(rs.earned+rs.adjust);if(signed===0){alert('Đã chạm trần 1.000 ⭐ trong tháng.');return}if(signed<0&&rs.balance<Math.abs(signed)){alert('Không thể phạt quá số ⭐ hiện có.');return}if(!confirm((signed>0?'Cộng ':'Trừ ')+Math.abs(signed)+' ⭐ — '+reason+'?'))return;S.rewardLedger[c]??=[];S.rewardLedger[c].unshift({id:Date.now(),amount:signed,reason,date:rewardMonth()+'-01',time:new Date().toLocaleString('vi-VN')});save();document.getElementById('adjustAmount').value=5;document.getElementById('adjustReason').value='';render()}
 function renderParent(){S.notes??={ta:{},mt:{}};S.notes.ta??={};S.notes.mt??={};S.diaries??={ta:[],mt:[]};S.diaries.ta??=[];S.diaries.mt??=[];S.schoolLogs??={ta:[],mt:[]};let q=db(),r=q.tasks.length?Math.round(q.tasks.filter(x=>x.done).length/q.tasks.length*100):0;document.getElementById('rate').textContent=r+'%';document.getElementById('pstreak').textContent=streak();document.getElementById('parentDiaryCount').textContent=(S.diaries?.[S.child]||[]).length;document.getElementById('parentModuleCount').textContent=(S.modules||[]).length;document.getElementById('parentChildName').textContent=S.child==='ta'?'Tuấn Anh':'Minh Trường';const ne=document.getElementById('note');if(ne)ne.value=S.notes[S.child]?.[de.value]||'';const ns=document.getElementById('noteStatus');if(ns)ns.textContent=S.notes[S.child]?.[de.value]?'✓ Đã lưu lúc '+(S.notes[S.child][de.value+'__time']||''):'Chưa có ghi chú cho ngày này';let d=document.getElementById('diaryDate');if(d&&!d.value)d.value=de.value;renderDiary()}function saveNote(){try{S.notes??={ta:{},mt:{}};S.notes.ta??={};S.notes.mt??={};const el=document.getElementById('note');if(!el){alert('Không tìm thấy ô ghi chú.');return}const key=(document.getElementById('date')?.value)||new Date().toISOString().slice(0,10);const value=el.value.trim();if(value){S.notes[S.child][key]=value;S.notes[S.child][key+'__time']=new Date().toLocaleString('vi-VN')}else{delete S.notes[S.child][key];delete S.notes[S.child][key+'__time']}save();const ns=document.getElementById('noteStatus');if(ns)ns.textContent=value?'✓ Đã lưu: '+key:'✓ Đã xóa: '+key;renderHomeDiary?.();alert(value?'Đã lưu ghi chú thành công.':'Đã xóa ghi chú.')}catch(e){alert('Không thể lưu ghi chú: '+e.message)}}function saveDiary(){S.diaries.ta??=[];S.diaries.mt??=[];S.diaries??={ta:[],mt:[]};const d=document.getElementById('diaryDate').value||de.value,t=document.getElementById('diaryTitle').value.trim(),b=document.getElementById('diaryBody').value.trim(),type=document.getElementById('diaryType').value;if(!t&&!b){alert('Hãy nhập nội dung nhật ký.');return}const id=document.getElementById('diaryEditorId')?.value;if(id){const x=S.diaries[S.child].find(x=>x.id===id);if(x){x.date=d;x.type=type;x.title=t;x.body=b}}else S.diaries[S.child].unshift({id:'D'+Date.now(),date:d,type,title:t,body:b,created:new Date().toISOString()});save();document.getElementById('diaryTitle').value='';document.getElementById('diaryBody').value='';if(document.getElementById('diaryEditorId'))document.getElementById('diaryEditorId').value='';document.getElementById('diarySaveBtn').textContent='💾 Lưu nhật ký';renderDiary();renderHomeDiary();alert(id?'Đã cập nhật nhật ký.':'Đã lưu nhật ký.')}function editDiary(id){const x=(S.diaries?.[S.child]||[]).find(x=>x.id===id);if(!x)return;document.getElementById('diaryDate').value=x.date;document.getElementById('diaryType').value=x.type;document.getElementById('diaryTitle').value=x.title||'';document.getElementById('diaryBody').value=x.body||'';document.getElementById('diaryEditorId').value=id;document.getElementById('diarySaveBtn').textContent='💾 Cập nhật';document.getElementById('diaryTitle').focus()}function cancelDiaryEdit(){document.getElementById('diaryEditorId').value='';document.getElementById('diaryTitle').value='';document.getElementById('diaryBody').value='';document.getElementById('diarySaveBtn').textContent='💾 Lưu nhật ký'}function deleteDiary(id){if(!confirm('Xóa nhật ký này?'))return;S.diaries[S.child]=(S.diaries[S.child]||[]).filter(x=>x.id!==id);save();renderDiary();renderHomeDiary()}function renderDiary(){const el=document.getElementById('diaryList');if(!el)return;const search=(document.getElementById('diarySearch')?.value||'').toLowerCase().trim(),filter=document.getElementById('diaryFilter')?.value||'',from=document.getElementById('diaryFrom')?.value||'',to=document.getElementById('diaryTo')?.value||'';const all=(S.diaries?.[S.child]||[]).slice().sort((x,y)=>y.date.localeCompare(x.date)||y.id.localeCompare(x.id));const a=all.filter(x=>(!search||((x.title||'')+' '+(x.body||'')).toLowerCase().includes(search))&&(!filter||x.type===filter)&&(!from||x.date>=from)&&(!to||x.date<=to));el.innerHTML=a.length?a.map(x=>'<div class="task"><div><b>'+esc(x.title||'Không tiêu đề')+'</b><div class="mut">'+x.date+' • '+esc(x.type)+'</div><div style="white-space:pre-wrap;margin-top:6px">'+esc(x.body)+'</div></div><div class="actions"><button class="btn" onclick="editDiary(\''+x.id+'\')">✏️ Sửa</button><button class="btn" onclick="deleteDiary(\''+x.id+'\')">🗑 Xóa</button></div></div>').join(''):'<div class="mut">Không có ghi chép phù hợp.</div>'}function clearDiaryFilters(){['diarySearch','diaryFrom','diaryTo'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});const f=document.getElementById('diaryFilter');if(f)f.value='';renderDiary()}function renderHomeDiary(){const el=document.getElementById('homeDiaryList');if(!el)return;const a=(S.diaries?.[S.child]||[]).slice().sort((x,y)=>y.date.localeCompare(x.date)||y.id.localeCompare(x.id)).slice(0,5);document.getElementById('homeDiaryChild').textContent=S.child==='ta'?'Tuấn Anh':'Minh Trường';el.innerHTML=a.length?a.map(x=>'<div class="task"><div><b>'+esc(x.title||'Không tiêu đề')+'</b><div class="mut">'+x.date+' • '+esc(x.type)+'</div><div style="white-space:pre-wrap;margin-top:5px">'+esc(x.body)+'</div></div></div>').join(''):'<div class="mut">Chưa có ghi chép gần đây.</div>'}let tkbMode=null,tkbDay=0;
 const TKB_TIMES=['07:30–08:15','08:15–09:05','09:20–10:05','10:10–10:55','11:00–11:45'];
-const TKB_LABELS={school:'Chính khóa',mandatory:'Phụ đạo bắt buộc',review:'Ôn Văn HKI',center:'Trung tâm',sport:'Võ thuật'};
+const TKB_LABELS={school:'Chính khóa',mandatory:'Phụ đạo bắt buộc',review:'Học trung tâm – Ôn Văn HKI',center:'Học trung tâm',sport:'Võ thuật'};
 function tkbSetMode(mode){tkbMode=mode;tkbDay=0;renderSchedule()}
 function tkbSetDay(day){tkbDay=day;renderSchedule()}
 function tkbToday(){return new Date().getDay()}
 function tkbEvent(x){
   const raw=x[2],kind=raw.includes('Phụ đạo bắt buộc')?'mandatory':raw.includes('Ôn Ngữ văn HKI')?'review':raw.includes('CLB Võ thuật')?'sport':'center';
   const parts=raw.replace(/^[^\p{L}]+/u,'').split(' • ');
-  const subject=kind==='review'?'Ngữ văn':parts[0];
+  const subject=kind==='review'?'Ôn Ngữ văn HKI':parts[0];
   const details=parts.slice(1).filter(v=>v!=='Phụ đạo bắt buộc'&&v!=='Trung tâm mất phí'&&v!=='Đến khi thi xong').join(' • ');
   const time=x[0]==='Chiều'?x[1]+' · Buổi chiều':x[1]==='Ca 1'?'Ca 1 · '+x[0]:x[0]+'–'+x[1];
   return '<div class="tkb-event tkb-'+kind+'"><span class="tkb-tag">'+TKB_LABELS[kind]+'</span><b>'+esc(subject)+'</b><small>'+esc(time)+'</small>'+(details?'<small>'+esc(details)+'</small>':'')+'</div>';
 }
 function renderTaSchedule(cfg){
   const today=tkbToday();
-  if(!tkbMode)tkbMode=typeof matchMedia==='function'&&matchMedia('(max-width:760px)').matches?'day':'week';
+  if(!tkbMode)tkbMode='week';
   const controls=document.getElementById('tkbControls');
-  controls.innerHTML='<div class="tkb-tools"><button class="btn" aria-pressed="'+(tkbMode==='week')+'" onclick="tkbSetMode(\'week\')">Xem cả tuần</button><button class="btn" aria-pressed="'+(tkbMode==='day')+'" onclick="tkbSetMode(\'day\')">Xem từng ngày</button></div><div class="tkb-legend">'+Object.keys(TKB_LABELS).map(k=>'<span class="tkb-tag tkb-'+k+'">'+TKB_LABELS[k]+'</span>').join('')+'</div><p class="tkb-notes">Ôn Văn: thứ 3, 5, 6 tại 80 Kẻ Vẽ đến khi thi xong HKI. Không thay thế phụ đạo. Ca 1 thứ 3 tạm tính 13:30.</p>';
+  controls.innerHTML='<div class="tkb-tools"><button class="btn" aria-pressed="'+(tkbMode==='week')+'" onclick="tkbSetMode(\'week\')">Bảng ma trận cả tuần</button><button class="btn" aria-pressed="'+(tkbMode==='day')+'" onclick="tkbSetMode(\'day\')">Xem từng ngày</button></div><div class="tkb-legend">'+Object.keys(TKB_LABELS).map(k=>'<span class="tkb-tag tkb-'+k+'">'+TKB_LABELS[k]+'</span>').join('')+'</div><p class="tkb-notes">Ôn Văn: thứ 3, 5, 6 tại 80 Kẻ Vẽ đến khi thi xong HKI. Không thay thế phụ đạo. Ca 1 thứ 3 tạm tính 13:30. Trên điện thoại, vuốt ngang bảng để xem các ngày còn lại.</p>';
   let html='';
   if(tkbMode==='week'){
     html='<table class="tkb-week"><thead><tr><th scope="col">Giờ / tiết</th>';
     for(let d=1;d<=6;d++)html+='<th scope="col" class="'+(d===today?'tkb-today':'')+'">Thứ '+(d+1)+(d===today?'<br><small>Hôm nay</small>':'')+'</th>';
     html+='</tr></thead><tbody><tr class="tkb-band"><th colspan="7">BUỔI SÁNG · CHÍNH KHÓA</th></tr>';
     for(let p=0;p<5;p++){html+='<tr><th scope="row" class="tkb-period">Tiết '+(p+1)+'<small>'+TKB_TIMES[p]+'</small></th>';for(let d=1;d<=6;d++)html+='<td class="tkb-school">'+esc(cfg.data[d]?.[p]||'—')+'</td>';html+='</tr>'}
-    html+='<tr class="tkb-band"><th colspan="7">BUỔI CHIỀU · HỌC THÊM / PHỤ ĐẠO</th></tr><tr><th scope="row" class="tkb-period">Học buổi chiều</th>';
-    for(let d=1;d<=6;d++)html+='<td>'+ (taAfternoon(d).filter(x=>!x[2].includes('CLB Võ thuật')).map(tkbEvent).join('')||'—')+'</td>';
-    html+='</tr><tr class="tkb-band"><th colspan="7">CUỐI CHIỀU · VẬN ĐỘNG</th></tr><tr><th scope="row" class="tkb-period">17:40–19:00</th>';
-    for(let d=1;d<=6;d++)html+='<td>'+(taAfternoon(d).filter(x=>x[2].includes('CLB Võ thuật')).map(tkbEvent).join('')||'—')+'</td>';
-    html+='</tr></tbody></table>';
+    html+='<tr class="tkb-band tkb-afternoon"><th colspan="7">BUỔI CHIỀU</th></tr>';
+    const matrixRows=[
+      {group:'HỌC TRUNG TÂM (MẤT PHÍ) / ÔN VĂN HKI',cls:'center'},
+      {label:'Ca 1',sub:'Từ 13:30',match:x=>x[1]==='Ca 1'},
+      {label:'Ca 2',sub:'15:15–16:46',match:x=>x[0]==='15:15'&&x[1]==='16:46'},
+      {group:'HỌC PHỤ ĐẠO BẮT BUỘC',cls:'mandatory'},
+      {label:'Tiết 1–2',sub:'Buổi chiều',match:x=>x[0]==='Chiều'&&x[1]==='Tiết 1–2'},
+      {label:'Tiết 3–4',sub:'Buổi chiều',match:x=>x[0]==='Chiều'&&x[1]==='Tiết 3–4'},
+      {group:'CUỐI CHIỀU · CLB VÕ THUẬT',cls:'sport'},
+      {label:'17:40–19:00',sub:'CLB',match:x=>x[2].includes('CLB Võ thuật')}
+    ];
+    for(const row of matrixRows){
+      if(row.group){html+='<tr class="tkb-group"><th colspan="7" class="tkb-'+row.cls+'">'+row.group+'</th></tr>';continue}
+      html+='<tr><th scope="row" class="tkb-period">'+row.label+'<small>'+row.sub+'</small></th>';
+      for(let d=1;d<=6;d++){
+        const events=taAfternoon(d).filter(row.match);
+        html+='<td class="'+(events.length?'tkb-filled':'tkb-empty')+'">'+(events.length?events.map(tkbEvent).join(''):'—')+'</td>';
+      }
+      html+='</tr>';
+    }
+    html+='</tbody></table>';
   }else{
     html='<div class="tkb-jump"><button class="btn" aria-pressed="'+(tkbDay===0)+'" onclick="tkbSetDay(0)">Cả tuần</button>';
     for(let d=1;d<=6;d++)html+='<button class="btn" aria-pressed="'+(tkbDay===d)+'" onclick="tkbSetDay('+d+')">T'+(d+1)+(d===today?' •':'')+'</button>';
