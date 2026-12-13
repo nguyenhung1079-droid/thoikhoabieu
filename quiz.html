@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b38"><title>Phòng trắc nghiệm · Tuấn Anh</title>
+<link rel="stylesheet" href="/quiz.css">
+</head>
+<body>
+<header><div class="head"><button class="back" id="closeQuiz" type="button">Trang học</button><span>TUẤN ANH · STUDY ZONE</span></div></header>
+<main>
+<section class="hero"><p class="eyebrow">ÔN THI HỌC KỲ I · LỚP 7</p><h1>Phòng trắc nghiệm</h1><p>Làm từng câu, xem ngay vì sao đúng và ghi nhớ mẹo làm bài. Kết quả được lưu trên thiết bị này.</p></section>
+<section id="setup" class="panel"><h2>Chọn bài luyện</h2><div class="settings"><label>Chủ đề<select id="category"><option value="all">Tổng hợp kiến thức trọng tâm</option><option value="grammar">Ngữ pháp</option><option value="vocabulary">Từ vựng và cụm từ</option><option value="phonetics">Phát âm và trọng âm</option><option value="reading">Đọc hiểu</option><option value="writing">Viết câu</option></select></label><label>Số câu<select id="count"><option value="5">5 câu · khoảng 5 phút</option><option value="10" selected>10 câu · khoảng 10 phút</option><option value="20">20 câu · khoảng 20 phút</option></select></label></div><p class="progress-note" id="best">Chưa có lượt làm nào trên thiết bị này.</p><button id="start" class="primary">Bắt đầu luyện</button></section>
+<section id="quiz" class="panel" hidden><div class="quiz-top"><span id="counter"></span><span id="score-live"></span></div><div class="track"><div id="bar"></div></div><p class="tag" id="topic"></p><h2 id="question"></h2><div id="choices" class="choices"></div><div id="explain" class="explain" hidden aria-live="polite"></div><div class="actions"><button id="next" class="primary" hidden>Câu tiếp theo</button><button id="finish" class="quiet">Kết thúc lượt</button></div></section>
+<section id="result" class="panel" hidden><p class="eyebrow">KẾT QUẢ</p><h2 id="result-title"></h2><p id="result-text"></p><div id="mistakes"></div><div class="actions"><button id="again" class="primary">Làm lượt khác</button><a class="quiet link" href="/">Về trang học</a></div></section>
+<p class="small">Bộ câu hỏi khởi đầu bám theo phạm vi Tiếng Anh 7 Unit 1–6 trong tài liệu ôn tập của Tuấn Anh. Có thể bổ sung thêm câu hỏi theo từng môn và đề cương mới.</p>
+</main><script src="/quiz.js" defer></script>
+</body></html>
